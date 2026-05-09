@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "FB Custom Group Scraper",
+  "version": "2.0",
+  "description": "Strictly scrapes Facebook links, applying global deduplication so you never scrape the same link twice.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "downloads"
+  ],
+  "host_permissions": [
+    "*://*.google.com/*",
+    "*://*.facebook.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.google.com/search*"],
+      "js": ["content.js"]
+    }
+  ]
+}
